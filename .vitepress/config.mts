@@ -1,5 +1,6 @@
 import { defineConfig } from 'vitepress'
 import { groupIconMdPlugin, groupIconVitePlugin } from 'vitepress-plugin-group-icons'
+import { tabsMarkdownPlugin } from 'vitepress-plugin-tabs'
 
 export default defineConfig({
   srcDir: 'docs',
@@ -125,6 +126,7 @@ export default defineConfig({
   markdown: {
     config(md) {
       md.use(groupIconMdPlugin, { titleBar: { includeSnippet: true } })
+      md.use(tabsMarkdownPlugin)
     },
     container: {
       tipLabel: 'Совет',

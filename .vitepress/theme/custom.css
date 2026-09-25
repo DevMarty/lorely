@@ -1,0 +1,15 @@
+.plugin-tabs .vp-code-group {
+  --vp-code-tab-bg: var(--vp-c-bg);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.dark .plugin-tabs .vp-code-group {
+  --vp-code-tab-bg: var(--vp-code-block-bg);
+}
+
+.plugin-tabs .vp-code-group .tabs,
+.plugin-tabs .vp-code-group div[class*='language-'] {
+  margin: 0;
+  border-radius: 0;
+}
