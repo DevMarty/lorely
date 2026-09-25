@@ -15,6 +15,77 @@ export default defineConfig({
 
     socialLinks: [{ icon: 'github', link: 'https://github.com/DevMarty/lorely' }],
 
+    sidebar: [
+      {
+        text: 'Обзор',
+        collapsed: false,
+        items: [
+          { text: 'Lorely', link: '/' },
+          { text: 'Соглашения', link: '/conventions' },
+        ],
+      },
+      {
+        text: 'Сеть',
+        collapsed: false,
+        items: [
+          { text: 'Обзор', link: '/network/' },
+          { text: 'Обход блокировок', link: '/network/bypass' },
+          { text: 'Семейная сеть', link: '/network/family-network' },
+        ],
+      },
+      {
+        text: 'Роутеры',
+        collapsed: false,
+        items: [
+          { text: 'Обзор', link: '/routers/' },
+          { text: 'Свой GPON-терминал', link: '/routers/gpon' },
+          { text: 'Entware', link: '/routers/entware' },
+          { text: 'AWG Manager', link: '/routers/awg-manager' },
+          { text: 'Amnezia S2S', link: '/routers/amnezia-s2s' },
+        ],
+      },
+      {
+        text: 'VPS',
+        collapsed: false,
+        items: [
+          { text: 'Обзор', link: '/vps/' },
+          { text: 'Amnezia S2S', link: '/vps/amnezia-s2s' },
+        ],
+      },
+      {
+        text: 'Домашний сервер',
+        collapsed: false,
+        items: [
+          { text: 'Обзор', link: '/home-server/' },
+          { text: 'Proxmox', link: '/home-server/proxmox' },
+          { text: 'Хранилище', link: '/home-server/storage' },
+          { text: 'Home Assistant', link: '/home-server/home-assistant' },
+        ],
+      },
+      {
+        text: 'Бэкапы',
+        collapsed: false,
+        items: [
+          { text: 'Обзор', link: '/backup/' },
+          {
+            text: 'Домашний сервер',
+            items: [
+              { text: 'VM и контейнеры', link: '/backup/home-server/vms' },
+              { text: 'Копия в облако', link: '/backup/home-server/cloud' },
+            ],
+          },
+          {
+            text: 'Роутер',
+            items: [
+              { text: 'Настройки Keenetic', link: '/backup/router/keenetic' },
+              { text: 'AWG Manager', link: '/backup/router/awg-manager' },
+            ],
+          },
+          { text: 'VPS', link: '/backup/vps' },
+        ],
+      },
+    ],
+
     search: {
       provider: 'local',
       options: {
