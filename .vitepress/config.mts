@@ -1,9 +1,33 @@
-import { defineConfig } from 'vitepress'
+import { defineConfig, type MarkdownRenderer } from 'vitepress'
 import { groupIconMdPlugin, groupIconVitePlugin } from 'vitepress-plugin-group-icons'
 import { tabsMarkdownPlugin } from 'vitepress-plugin-tabs'
 
+const media = '/_assets/media/'
+
+function mediaPaths(md: MarkdownRenderer) {
+  const toRelative = (src: string, relativePath: string) =>
+    '../'.repeat(relativePath.split('/').length - 1) + src.slice(1)
+
+  const renderImage = md.renderer.rules.image!
+  md.renderer.rules.image = (tokens, idx, options, env, self) => {
+    const src = tokens[idx].attrGet('src') ?? ''
+    if (src.startsWith(media)) tokens[idx].attrSet('src', toRelative(src, env.relativePath))
+    return renderImage(tokens, idx, options, env, self)
+  }
+
+  for (const rule of ['html_block', 'html_inline'] as const) {
+    const renderHtml = md.renderer.rules[rule]!
+    md.renderer.rules[rule] = (tokens, idx, options, env, self) =>
+      renderHtml(tokens, idx, options, env, self).replace(
+        /src="(\/_assets\/media\/[^"]+)"/g,
+        (_, src) => `src="${toRelative(src, env.relativePath)}"`,
+      )
+  }
+}
+
 export default defineConfig({
   srcDir: 'docs',
+  srcExclude: ['_assets/**'],
   lang: 'ru-RU',
   title: 'Lorely',
   description: 'Документация домашней и внешней инфраструктуры',
@@ -126,6 +150,7 @@ export default defineConfig({
   markdown: {
     config(md) {
       md.use(groupIconMdPlugin, { titleBar: { includeSnippet: true } })
+      md.use(mediaPaths)
       md.use(tabsMarkdownPlugin)
     },
     container: {
