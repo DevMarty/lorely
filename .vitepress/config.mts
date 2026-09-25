@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitepress'
+import { groupIconMdPlugin, groupIconVitePlugin } from 'vitepress-plugin-group-icons'
 
 export default defineConfig({
   srcDir: 'docs',
@@ -51,6 +52,9 @@ export default defineConfig({
   },
 
   markdown: {
+    config(md) {
+      md.use(groupIconMdPlugin, { titleBar: { includeSnippet: true } })
+    },
     container: {
       tipLabel: 'Совет',
       warningLabel: 'Внимание',
@@ -62,5 +66,17 @@ export default defineConfig({
 
   vite: {
     publicDir: '../.vitepress/public',
+    plugins: [
+      groupIconVitePlugin({
+        customIcon: {
+          docker: 'vscode-icons:file-type-docker2',
+          compose: 'vscode-icons:file-type-docker2',
+          bash: 'vscode-icons:file-type-shell',
+          zsh: 'vscode-icons:file-type-shell',
+          powershell: 'vscode-icons:file-type-powershell',
+          windows: 'logos:microsoft-windows-icon',
+        },
+      }),
+    ],
   },
 })
