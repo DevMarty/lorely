@@ -5,3 +5,8 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 !.vscode/settings.json
+
+# --- Node / VitePress ---
+node_modules/
+.vitepress/cache/
+.vitepress/dist/
