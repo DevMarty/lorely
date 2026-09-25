@@ -7,7 +7,13 @@ export default defineConfig({
   description: 'Документация домашней и внешней инфраструктуры',
   lastUpdated: true,
 
+  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }]],
+
   themeConfig: {
+    logo: { src: '/logo.svg', width: 24, height: 24 },
+
+    socialLinks: [{ icon: 'github', link: 'https://github.com/DevMarty/lorely' }],
+
     search: {
       provider: 'local',
       options: {
@@ -52,5 +58,9 @@ export default defineConfig({
       infoLabel: 'Инфо',
       detailsLabel: 'Подробнее',
     },
+  },
+
+  vite: {
+    publicDir: '../.vitepress/public',
   },
 })
