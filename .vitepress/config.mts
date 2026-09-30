@@ -74,6 +74,12 @@ export default defineConfig({
         collapsed: false,
         items: [
           { text: 'Обзор', link: '/vps/' },
+          { text: 'Базовая установка', link: '/vps/base' },
+          { text: '3x-ui', link: '/vps/3x-ui' },
+          { text: 'Mieru', link: '/vps/mieru' },
+          { text: 'Cloudflare WARP', link: '/vps/warp' },
+          { text: 'Amnezia', link: '/vps/amnezia' },
+          { text: 'mixed-sub', link: '/vps/mixed-sub' },
           { text: 'Amnezia S2S', link: '/vps/amnezia-s2s' },
         ],
       },
