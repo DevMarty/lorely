@@ -66,7 +66,7 @@ export default defineConfig({
           { text: 'Свой GPON-терминал', link: '/routers/gpon' },
           { text: 'Entware', link: '/routers/entware' },
           { text: 'AWG Manager', link: '/routers/awg-manager' },
-          { text: 'Amnezia S2S', link: '/routers/amnezia-s2s' },
+          { text: 'Семейная сеть', link: '/routers/family-network' },
         ],
       },
       {
@@ -80,7 +80,7 @@ export default defineConfig({
           { text: 'Cloudflare WARP', link: '/vps/warp' },
           { text: 'Amnezia', link: '/vps/amnezia' },
           { text: 'mixed-sub', link: '/vps/mixed-sub' },
-          { text: 'Amnezia S2S', link: '/vps/amnezia-s2s' },
+          { text: 'Хаб семейной сети', link: '/vps/family-hub' },
         ],
       },
       {
