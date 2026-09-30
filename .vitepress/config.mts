@@ -78,6 +78,15 @@ export default defineConfig({
         ],
       },
       {
+        text: 'Устройства',
+        collapsed: false,
+        items: [
+          { text: 'Обзор', link: '/devices/' },
+          { text: 'AmneziaWG', link: '/devices/amneziawg' },
+          { text: 'VLESS', link: '/devices/vless' },
+        ],
+      },
+      {
         text: 'Домашний сервер',
         collapsed: false,
         items: [
