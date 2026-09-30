@@ -705,7 +705,7 @@ server_menu(){
 main_menu(){
   local c
   while true; do
-    NAV_MAIN=0; clear_screen; echo "========================================"; echo "       Amnezia S2S Manager v${S2S_MANAGER_RELEASE}"; echo "========================================"; echo
+    NAV_MAIN=0; clear_screen; echo "========================================"; echo "       Amnezia S2S Manager v${S2S_MANAGER_VERSION}"; echo "========================================"; echo
     echo "1) Статус сети"; echo "2) Сети"; echo "3) Peers"; echo "4) Сервер и ключи"; echo "0) Выход"; echo
     read -r -p "> " c || c=""; case "$c" in 1) show_status;; 2) networks_menu;; 3) peers_menu;; 4) server_menu;; 0) exit 0;; esac
   done
