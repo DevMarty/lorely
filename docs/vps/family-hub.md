@@ -10,11 +10,11 @@
 
 ## Как устроено
 
-Хаб работает в отдельном контейнере `amnezia-s2s` со своими ключами, UDP-портом и транспортной сетью `10.200.1.0/24`. С основным контейнером Amnezia он не делит ни ключи, ни порт.
+Хаб работает в отдельном контейнере `family-hub` со своими ключами, UDP-портом и транспортной сетью `10.200.1.0/24`. С основным контейнером Amnezia он не делит ни ключи, ни порт.
 
 | Участник | Что это | Адрес в транспортной сети |
 |---|---|---|
-| Хаб | контейнер `amnezia-s2s` на VPS | `10.200.1.1` |
+| Хаб | контейнер `family-hub` на VPS | `10.200.1.1` |
 | Network | роутер площадки со своей локальной сетью | `10.200.1.2` – `10.200.1.100` |
 | Peer | отдельное устройство без своей сети: ноутбук, телефон | `10.200.1.101` – `10.200.1.254` |
 
@@ -22,31 +22,21 @@
 
 ## Требования
 
-- **Docker** на VPS.
-- **Запущенный контейнер Amnezia**, поставленный из приложения Amnezia. Установщик берёт из него Docker-образ и параметры маскировки AmneziaWG. Ключи он генерирует заново и из этого контейнера не копирует.
-- **Доступ к VPS по SSH** под `root`.
-
-Скрипты хранятся в репозитории Lorely: [`docs/_assets/deploy/vps/family-hub/`](https://github.com/DevMarty/lorely/tree/main/docs/_assets/deploy/vps/family-hub).
-
-| Файл | Что делает |
-|---|---|
-| `s2s-install.sh` | установщик, запускается один раз |
-| `s2s-manager.sh` | управление хабом после установки: площадки, устройства, ключи |
+- **Базовая установка** на VPS — [Базовая установка](./base).
+- **Запущенный контейнер Amnezia**, поставленный из приложения Amnezia. Установщик берёт из него Docker-образ и параметры маскировки AmneziaWG. Образ он сохраняет под своим именем, а ключи генерирует заново и из этого контейнера не копирует.
+- **Копия репозитория Lorely** на компьютере.
 
 ## Установка
 
-### 1. Скопировать скрипты на VPS
+### 1. Скопировать скрипты
 
-С компьютера, из корня репозитория Lorely:
+С компьютера:
 
 ```bash
-ssh root@<VPS_IP> mkdir -p /opt/amnezia
-scp docs/_assets/deploy/vps/family-hub/s2s-install.sh docs/_assets/deploy/vps/family-hub/s2s-manager.sh root@<VPS_IP>:/opt/amnezia/
+scp -r <REPO>/docs/_assets/deploy/vps/family-hub root@<VPS_IP>:/opt/lorely/
 ```
 
-где `<VPS_IP>` — адрес VPS, на котором работает хаб.
-
-Оба файла должны лежать в одном каталоге: установщик ищет `s2s-manager.sh` рядом с собой.
+где `<REPO>` — папка с копией репозитория Lorely, `<VPS_IP>` — адрес VPS, на котором работает хаб.
 
 ### 2. Установить хаб
 
@@ -61,7 +51,7 @@ ssh root@<VPS_IP>
 Запустить установщик:
 
 ```bash
-cd /opt/amnezia
+cd /opt/lorely/family-hub
 chmod +x s2s-install.sh s2s-manager.sh
 ./s2s-install.sh
 ```
@@ -71,8 +61,8 @@ chmod +x s2s-install.sh s2s-manager.sh
 | Вопрос | Ответ |
 |---|---|
 | Контейнер-источник | основной контейнер Amnezia. Установщик сам покажет запущенные контейнеры и отметит, в каких есть команда `awg` |
-| Каталог установки | по умолчанию `/opt/amnezia/amnezia-s2s` |
-| Имя нового контейнера | по умолчанию `amnezia-s2s` |
+| Каталог установки | по умолчанию тот же, где лежит установщик: `/opt/lorely/family-hub` |
+| Имя нового контейнера | по умолчанию `family-hub` |
 | UDP-порт | по умолчанию случайный свободный из диапазона `20000`–`60000` |
 | Transport network, Server IP | по умолчанию `10.200.1.0/24` и `10.200.1.1` |
 | Endpoint host | по умолчанию публичный IP сервера |
@@ -86,7 +76,8 @@ chmod +x s2s-install.sh s2s-manager.sh
 После установки:
 
 ```text
-/opt/amnezia/amnezia-s2s/
+/opt/lorely/family-hub/
+├── s2s-install.sh    установщик
 ├── s2s-manager.sh    управление хабом
 ├── s2s-manager.conf  параметры хаба, ключи и список клиентов
 ├── start.sh          запуск интерфейса awg0 внутри контейнера
@@ -96,7 +87,7 @@ chmod +x s2s-install.sh s2s-manager.sh
 ```
 
 ::: warning
-В каталоге `/opt/amnezia/amnezia-s2s/` лежат ключи хаба и всех клиентов. Если он пропадёт вместе с VPS, конфигурации придётся выпускать заново для всех площадок и устройств.
+В каталоге `/opt/lorely/family-hub/` лежат ключи хаба и всех клиентов. Если он пропадёт вместе с VPS, конфигурации придётся выпускать заново для всех площадок и устройств.
 :::
 
 ## Проверка
@@ -104,7 +95,7 @@ chmod +x s2s-install.sh s2s-manager.sh
 Установщик сам проверяет, что контейнер запущен, интерфейс `awg0` поднялся с адресом хаба и лишних правил нет. Проверить вручную:
 
 ```bash
-docker exec amnezia-s2s awg show
+docker exec family-hub awg show
 ```
 
 В начале вывода должен быть интерфейс `awg0` и порт из установки:
@@ -123,7 +114,7 @@ interface: awg0
 Площадки, устройства и параметры хаба настраиваются только через `s2s-manager.sh`, конфигурации вручную не правятся:
 
 ```bash
-cd /opt/amnezia/amnezia-s2s
+cd /opt/lorely/family-hub
 ./s2s-manager.sh
 ```
 
@@ -150,7 +141,7 @@ cd /opt/amnezia/amnezia-s2s
 1. Запустить manager на VPS:
 
    ```bash
-   cd /opt/amnezia/amnezia-s2s
+   cd /opt/lorely/family-hub
    ./s2s-manager.sh
    ```
 
@@ -181,7 +172,7 @@ cd /opt/amnezia/amnezia-s2s
 1. Запустить manager на VPS:
 
    ```bash
-   cd /opt/amnezia/amnezia-s2s
+   cd /opt/lorely/family-hub
    ./s2s-manager.sh
    ```
 
@@ -218,7 +209,7 @@ cd /opt/amnezia/amnezia-s2s
 1. Запустить manager на VPS:
 
    ```bash
-   cd /opt/amnezia/amnezia-s2s
+   cd /opt/lorely/family-hub
    ./s2s-manager.sh
    ```
 
@@ -237,7 +228,7 @@ Manager перезапустит хаб и снова покажет меню э
 1. Запустить manager на VPS:
 
    ```bash
-   cd /opt/amnezia/amnezia-s2s
+   cd /opt/lorely/family-hub
    ./s2s-manager.sh
    ```
 
@@ -261,7 +252,7 @@ Manager перезапустит хаб и снова покажет меню э
 1. Запустить manager на VPS:
 
    ```bash
-   cd /opt/amnezia/amnezia-s2s
+   cd /opt/lorely/family-hub
    ./s2s-manager.sh
    ```
 
@@ -274,7 +265,7 @@ Manager перезапустит хаб и снова покажет меню э
 С компьютера:
 
 ```bash
-scp root@<VPS_IP>:/opt/amnezia/amnezia-s2s/networks/network-<ID>.conf .
+scp root@<VPS_IP>:/opt/lorely/family-hub/networks/network-<ID>.conf .
 ```
 
 где `<VPS_IP>` — адрес VPS, на котором работает хаб, `<ID>` — последнее число VPN IP площадки: для `10.200.1.3` это `3`. Файл сохранится в текущий каталог.
@@ -286,7 +277,7 @@ scp root@<VPS_IP>:/opt/amnezia/amnezia-s2s/networks/network-<ID>.conf .
 1. Запустить manager на VPS:
 
    ```bash
-   cd /opt/amnezia/amnezia-s2s
+   cd /opt/lorely/family-hub
    ./s2s-manager.sh
    ```
 
@@ -299,7 +290,7 @@ scp root@<VPS_IP>:/opt/amnezia/amnezia-s2s/networks/network-<ID>.conf .
 С компьютера:
 
 ```bash
-scp root@<VPS_IP>:/opt/amnezia/amnezia-s2s/peers/peer-<ID>.conf .
+scp root@<VPS_IP>:/opt/lorely/family-hub/peers/peer-<ID>.conf .
 ```
 
 где `<VPS_IP>` — адрес VPS, на котором работает хаб, `<ID>` — последнее число VPN IP устройства: для `10.200.1.101` это `101`. Файл сохранится в текущий каталог.
@@ -322,7 +313,7 @@ scp root@<VPS_IP>:/opt/amnezia/amnezia-s2s/peers/peer-<ID>.conf .
 1. Запустить manager на VPS:
 
    ```bash
-   cd /opt/amnezia/amnezia-s2s
+   cd /opt/lorely/family-hub
    ./s2s-manager.sh
    ```
 
@@ -353,7 +344,7 @@ Manager напишет:
 1. Запустить manager на VPS:
 
    ```bash
-   cd /opt/amnezia/amnezia-s2s
+   cd /opt/lorely/family-hub
    ./s2s-manager.sh
    ```
 
@@ -376,7 +367,7 @@ Peer удалён.
 Handshake есть, а локальная сеть другой площадки не отвечает — туннель работает, проблема в маршрутах, межсетевом экране роутера или AllowedIPs. Проверять по шагам на VPS:
 
 ```bash
-docker exec amnezia-s2s awg show
+docker exec family-hub awg show
 ```
 
 Затем с роутера или устройства: сначала транспортный адрес площадки, потом её локальную сеть.
@@ -387,3 +378,19 @@ ping <LAN_IP>
 ```
 
 где `<ID>` — последнее число VPN IP площадки из «Статус сети», `<LAN_IP>` — адрес роутера в её локальной сети, например `10.20.10.1`.
+
+## Файлы
+
+Файлы компонента лежат в репозитории в [`docs/_assets/deploy/vps/family-hub/`](https://github.com/DevMarty/lorely/tree/main/docs/_assets/deploy/vps/family-hub), на VPS — в `/opt/lorely/family-hub/`.
+
+::: details Содержимое файлов
+
+`s2s-install.sh`:
+
+Установщик, запускается один раз. Большой, поэтому здесь не показан — [открыть на GitHub](https://github.com/DevMarty/lorely/blob/main/docs/_assets/deploy/vps/family-hub/s2s-install.sh).
+
+`s2s-manager.sh`:
+
+Управление хабом после установки: площадки, устройства, ключи. Большой, поэтому здесь не показан — [открыть на GitHub](https://github.com/DevMarty/lorely/blob/main/docs/_assets/deploy/vps/family-hub/s2s-manager.sh).
+
+:::

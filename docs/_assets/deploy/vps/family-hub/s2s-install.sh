@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-S2S_INSTALL_VERSION="1.0.0"
+S2S_INSTALL_VERSION="1.1.0"
 
-# Amnezia S2S installer v1.0.0
+# Amnezia S2S installer v1.1.0
 # Creates a clean S2S hub from a working Amnezia/AWG container.
 # It never copies cryptographic identity from the source container.
 
@@ -172,7 +172,7 @@ choose_manager_source(){
   local local_manager="$SCRIPT_DIR/s2s-manager.sh"
   [[ -f "$local_manager" ]] || die "рядом с установщиком не найден s2s-manager.sh: $local_manager"
   bash -n "$local_manager" || die "s2s-manager.sh рядом с установщиком не проходит bash -n"
-  grep -Eq '^S2S_MANAGER_VERSION="1\.0\.0"$' "$local_manager" || die "рядом нужен s2s-manager.sh версии 1.0.0"
+  grep -Eq '^S2S_MANAGER_VERSION="1\.1\.0"$' "$local_manager" || die "рядом нужен s2s-manager.sh версии 1.1.0"
   MANAGER_SOURCE="$local_manager"
 }
 
@@ -236,7 +236,7 @@ detect_public_ip(){
 main(){
   clear || true
   echo "========================================"
-  echo "       Установка Amnezia S2S v1.0.0"
+  echo "       Установка Amnezia S2S v1.1.0"
   echo "========================================"
   echo
   echo "Установщик создаст отдельный S2S-контейнер на основе работающего"
@@ -262,7 +262,7 @@ main(){
   echo "Параметры установки. Enter принимает значение в квадратных скобках."
   echo
 
-  INSTALL_DIR="$(read_default 'Каталог установки' "$SCRIPT_DIR/amnezia-s2s")"
+  INSTALL_DIR="$(read_default 'Каталог установки' "$SCRIPT_DIR")"
   [[ "$INSTALL_DIR" = /* ]] || INSTALL_DIR="$(cd "$RUN_DIR" && realpath -m "$INSTALL_DIR")"
 
   # Do not write anything into INSTALL_DIR before the final confirmation.
@@ -275,7 +275,7 @@ main(){
 
   choose_manager_source
 
-  NEW_CONTAINER="$(read_default 'Имя нового контейнера' 'amnezia-s2s')"
+  NEW_CONTAINER="$(read_default 'Имя нового контейнера' 'family-hub')"
   [[ "$NEW_CONTAINER" =~ ^[A-Za-z0-9][A-Za-z0-9_.-]*$ ]] || die "некорректное имя контейнера"
   if docker ps -a --format '{{.Names}}' | grep -qx "$NEW_CONTAINER"; then
     die "контейнер $NEW_CONTAINER уже существует; установщик его не удаляет и не заменяет"
@@ -443,6 +443,11 @@ main(){
   mkdir -p "$INSTALL_DIR"
   cp -a "$STAGE_DIR/." "$INSTALL_DIR/"
   echo "✓ Файлы установки записаны в $INSTALL_DIR"
+
+  HUB_IMAGE="$NEW_CONTAINER:local"
+  docker tag "$IMAGE" "$HUB_IMAGE" || die "не удалось создать образ $HUB_IMAGE"
+  echo "✓ Образ $IMAGE сохранён как $HUB_IMAGE"
+
   echo "✓ Запускаю контейнер $NEW_CONTAINER..."
 
   docker run -d \
@@ -455,7 +460,7 @@ main(){
     -p "$LISTEN_PORT:$LISTEN_PORT/udp" \
     -v "$INSTALL_DIR:/opt/amnezia" \
     -v /lib/modules:/lib/modules:ro \
-    "$IMAGE" >/dev/null
+    "$HUB_IMAGE" >/dev/null
 
   sleep 2
   if ! docker ps --format '{{.Names}}' | grep -qx "$NEW_CONTAINER"; then

@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-S2S_MANAGER_VERSION="1.0.0"
+S2S_MANAGER_VERSION="1.1.0"
 
-# Amnezia S2S Manager v1.0.0 — Networks + Peers architecture
+# Amnezia S2S Manager v1.1.0 — Networks + Peers architecture
 # Networks: router peers with a LAN behind them, VPN IP 10.200.1.2-10.200.1.100.
 # Peers: standalone AWG clients, VPN IP 10.200.1.101-10.200.1.254.
 
@@ -14,7 +14,7 @@ AWG_CONF="$AWG_DIR/awg0.conf"
 NETWORKS_DIR="$BASE_DIR/networks"
 PEERS_DIR="$BASE_DIR/peers"
 MANAGER_CONF="$BASE_DIR/s2s-manager.conf"
-DEFAULT_S2S_CONTAINER="amnezia-s2s"
+DEFAULT_S2S_CONTAINER="family-hub"
 
 umask 077
 mkdir -p "$AWG_DIR" "$NETWORKS_DIR" "$PEERS_DIR"
