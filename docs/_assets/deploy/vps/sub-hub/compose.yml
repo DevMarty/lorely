@@ -1,0 +1,25 @@
+services:
+  sub-hub:
+    build:
+      context: .
+    image: sub-hub:local
+    container_name: sub-hub
+    restart: unless-stopped
+    environment:
+      CONFIG_PATH: /app/subs.json
+      BLOCK_BROWSER: "true"
+    volumes:
+      - ./subs.json:/app/subs.json:ro
+    networks:
+      - proxy
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.sub-hub.rule=Host(`${DOMAIN_SUB_HUB}`)
+      - traefik.http.routers.sub-hub.entrypoints=websecure
+      - traefik.http.routers.sub-hub.tls.certresolver=le
+      - traefik.http.routers.sub-hub.service=sub-hub
+      - traefik.http.services.sub-hub.loadbalancer.server.port=8080
+
+networks:
+  proxy:
+    name: proxy
