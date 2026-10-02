@@ -1,0 +1,16 @@
+{
+  "portBindings": [
+    {
+      "portRange": "2999-3050",
+      "protocol": "TCP"
+    }
+  ],
+  "users": [
+    {
+      "name": "<MIERU_USER>",
+      "password": "<MIERU_PASSWORD>"
+    }
+  ],
+  "loggingLevel": "INFO",
+  "mtu": 1400
+}

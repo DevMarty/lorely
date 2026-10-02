@@ -1,0 +1,19 @@
+services:
+  mieru:
+    image: ghcr.io/enfein/mita:latest
+    container_name: mieru
+    restart: unless-stopped
+    environment:
+      MITA_CONFIG_JSON_FILE: /etc/mieru/mita.json
+    ports:
+      - "2999-3050:2999-3050/tcp"
+    volumes:
+      - ./config:/etc/mieru
+      - ./data:/var/lib/mita
+    command: ["mita", "run"]
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    name: proxy

@@ -75,11 +75,12 @@ export default defineConfig({
         items: [
           { text: 'Обзор', link: '/vps/' },
           { text: 'Базовая установка', link: '/vps/base' },
+          { text: 'Traefik', link: '/vps/traefik' },
           { text: '3x-ui', link: '/vps/3x-ui' },
           { text: 'Mieru', link: '/vps/mieru' },
           { text: 'Cloudflare WARP', link: '/vps/warp' },
           { text: 'Amnezia', link: '/vps/amnezia' },
-          { text: 'mixed-sub', link: '/vps/mixed-sub' },
+          { text: 'Сервис подписок', link: '/vps/sub-hub' },
           { text: 'Хаб семейной сети', link: '/vps/family-hub' },
         ],
       },
