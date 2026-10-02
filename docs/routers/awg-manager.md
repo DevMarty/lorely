@@ -1,10 +1,6 @@
 # AWG Manager
 
-Установка [AWG Manager](https://github.com/hoaxisr/awg-manager) — веб-интерфейса для управления подключениями AmneziaWG на Keenetic.
-
-## Зачем это нужно
-
-Через AWG Manager роутер подключается к VPS: для [обхода блокировок](/network/bypass) и к [семейной сети](/network/family-network).
+Установка [AWG Manager](https://github.com/hoaxisr/awg-manager) — веб-интерфейса для управления подключениями AmneziaWG на Keenetic. Через него роутер подключается к VPS для [обхода блокировок](/network/bypass) и к [семейной сети](/network/family-network).
 
 ## Требования
 

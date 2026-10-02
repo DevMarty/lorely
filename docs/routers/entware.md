@@ -1,10 +1,6 @@
 # Entware
 
-Установка [Entware](https://bin.entware.net) на USB-накопитель, подключённый к Keenetic.
-
-## Зачем это нужно
-
-Entware даёт роутеру пакетный менеджер `opkg`. Без него на Keenetic не поставить сторонние программы, в том числе [AWG Manager](./awg-manager).
+Установка [Entware](https://bin.entware.net) на USB-накопитель, подключённый к Keenetic. Entware даёт роутеру пакетный менеджер `opkg`, без него не поставить сторонние программы, в том числе [AWG Manager](./awg-manager).
 
 ## Требования
 
