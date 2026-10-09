@@ -1,0 +1,25 @@
+services:
+  alice-gpt:
+    build:
+      context: .
+    image: alice-gpt:local
+    container_name: alice-gpt
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - ./data:/app/data
+    networks:
+      - proxy
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.alice-gpt.rule=Host(`${DOMAIN_ALICE}`) && PathPrefix(`/alice/webhook/`)
+      - traefik.http.routers.alice-gpt.entrypoints=websecure
+      - traefik.http.routers.alice-gpt.tls.certresolver=le
+      - traefik.http.routers.alice-gpt.service=alice-gpt
+      - traefik.http.services.alice-gpt.loadbalancer.server.port=8000
+
+networks:
+  proxy:
+    name: proxy

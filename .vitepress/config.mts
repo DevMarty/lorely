@@ -82,6 +82,7 @@ export default defineConfig({
           { text: 'Amnezia', link: '/vps/amnezia' },
           { text: 'Сервис подписок', link: '/vps/sub-hub' },
           { text: 'Хаб семейной сети', link: '/vps/family-hub' },
+          { text: 'GPT для Алисы', link: '/vps/alice-gpt' },
         ],
       },
       {
