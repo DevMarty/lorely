@@ -10,3 +10,6 @@ Thumbs.db
 node_modules/
 .vitepress/cache/
 .vitepress/dist/
+
+# --- Python ---
+__pycache__/
