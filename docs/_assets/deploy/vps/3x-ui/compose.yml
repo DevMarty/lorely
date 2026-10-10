@@ -18,9 +18,9 @@ services:
     extra_hosts:
       - "host.docker.internal:host-gateway"
     ports:
-      - "2053:2053"
-      - "2096:2096"
-      - "13683:13683/udp"
+      - "${PANEL_PORT}:${PANEL_PORT}"
+      - "${SUB_PORT}:${SUB_PORT}"
+      - "${HY2_PORT}:${HY2_PORT}/udp"
     labels:
       - traefik.enable=true
       - traefik.tcp.routers.xray.rule=HostSNI(`${DOMAIN_NS}`)
