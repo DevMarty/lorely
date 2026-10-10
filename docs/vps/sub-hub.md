@@ -60,11 +60,11 @@ curl https://<DOMAIN_SUB_HUB>/health
 
 ## Добавить устройство
 
-У каждого устройства своя подписка со своим токеном.
+У каждого устройства своя подписка со своим токеном. Источники у всех устройств одного человека одинаковые: его клиент в [3x-ui](./3x-ui#добавить-клиента) и его пользователь [Mieru](./mieru#добавить-пользователя) на каждой VPS.
 
 ### 1. Придумать токен
 
-Токен — часть ссылки на подписку. Удобно делать его из двух частей: случайной части, общей для всех устройств одного человека, и окончания, которое показывает устройство: `_ph` — телефон, `_kn` — роутер Keenetic, `_lp` — ноутбук. Например, у Ивана `Ab3dE6gH9jK2mN5p_ph` и `Ab3dE6gH9jK2mN5p_kn`.
+Токен — часть ссылки на подписку. Удобно делать его из двух частей: случайной части, общей для всех устройств одного человека, и окончания, которое показывает устройство: `_ph` — телефон, `_kn` — роутер Keenetic, `_lp` — ноутбук, `_tb` — планшет. Например, у Ивана `Ab3dE6gH9jK2mN5p_ph` и `Ab3dE6gH9jK2mN5p_kn`.
 
 Для нового человека получить случайную часть:
 
@@ -95,7 +95,7 @@ nano /opt/lorely/sub-hub/subs.json
       { /* источник */ }
     ]
   },
-  "Qw7eR2tY5uI8oP1a_kn": {
+  "Ab3dE6gH9jK2mN5p_kn": {
     "name": "ivan_keenetic",
     "sources": [
       { /* источник */ }
@@ -122,12 +122,12 @@ nano /opt/lorely/sub-hub/subs.json
   ```json
   {
     "name": "mieru-fi",
-    "link": "mierus://ivan_phone:secret@fi.example.org?port=3001&protocol=TCP&profile=FI%20Mieru",
+    "link": "mierus://ivan:secret@fi.example.org?port=3001&protocol=TCP&profile=FI%20Mieru",
     "tags": ["fi"]
   },
   {
     "name": "mieru-kz",
-    "link": "mierus://ivan_phone:secret@kz.example.org?port=3001&protocol=TCP&profile=KZ%20Mieru",
+    "link": "mierus://ivan:secret@kz.example.org?port=3001&protocol=TCP&profile=KZ%20Mieru",
     "tags": ["kz"]
   }
   ```
