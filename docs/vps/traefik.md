@@ -50,12 +50,39 @@ docker compose up -d
 
 ## Проверка
 
+Проверить, что контейнер запущен:
+
 ```bash
 docker compose ps traefik
+```
+
+В колонке `STATUS` должно быть `Up`, в колонке `PORTS` — порты `80` и `443`:
+
+```text
+NAME      IMAGE          ...   STATUS         PORTS
+traefik   traefik:v3.7   ...   Up 7 seconds   0.0.0.0:80->80/tcp, [::]:80->80/tcp, 0.0.0.0:443->443/tcp, [::]:443->443/tcp
+```
+
+Проверить, что порты слушаются на сервере:
+
+```bash
 ss -tulpn | grep -E ':(80|443)\b'
 ```
 
-Контейнер `traefik` в состоянии `Up`, порты `80` и `443` открыты.
+Должно быть четыре строки `LISTEN` от `docker-proxy`: порты `80` и `443` для IPv4 (`0.0.0.0`) и IPv6 (`[::]`):
+
+```text
+tcp   LISTEN 0   4096   0.0.0.0:80    0.0.0.0:*   users:(("docker-proxy",...))
+tcp   LISTEN 0   4096   0.0.0.0:443   0.0.0.0:*   users:(("docker-proxy",...))
+tcp   LISTEN 0   4096      [::]:80       [::]:*   users:(("docker-proxy",...))
+tcp   LISTEN 0   4096      [::]:443      [::]:*   users:(("docker-proxy",...))
+```
+
+Если в `STATUS` стоит `Restarting` или `Exited`, посмотреть причину в журнале:
+
+```bash
+docker compose logs traefik
+```
 
 ## Файлы
 

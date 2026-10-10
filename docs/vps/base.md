@@ -109,7 +109,8 @@ apt install -y curl nano dnsutils jq ufw
 ### 3. Установить Docker
 
 ```bash
-bash <(curl -sSL https://get.docker.com)
+curl -fsSL https://get.docker.com -o get-docker.sh
+sh get-docker.sh
 ```
 
 ### 4. Включить межсетевой экран
@@ -140,6 +141,18 @@ ufw status
 ```
 
 Первая команда выводит версию Docker Compose, вторая — `Status: active` и разрешение для `22/tcp`.
+
+Проверить, что Docker скачивает образы и запускает контейнеры:
+
+```bash
+docker run --rm hello-world
+```
+
+В выводе должна быть строка `Hello from Docker!`. Тестовый образ после проверки удалить:
+
+```bash
+docker rmi hello-world
+```
 
 ## Обновление
 
