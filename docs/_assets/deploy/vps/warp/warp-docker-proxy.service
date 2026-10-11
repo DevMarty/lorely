@@ -1,0 +1,13 @@
+[Unit]
+Description=WARP proxy bridge for Docker containers
+After=network-online.target docker.service warp-svc.service
+Wants=network-online.target docker.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/socat TCP-LISTEN:40000,fork,bind=172.17.0.1,reuseaddr TCP:127.0.0.1:40000
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
