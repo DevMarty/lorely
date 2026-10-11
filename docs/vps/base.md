@@ -1,6 +1,6 @@
 # Базовая установка
 
-Подготовка VPS: вход по SSH-ключу, система, Docker, межсетевой экран и каталог `/opt/lorely`, в который ставятся компоненты.
+Подготовка VPS: вход по SSH-ключу, система и BBR, Docker, межсетевой экран и каталог `/opt/lorely`, в который ставятся компоненты.
 
 ## Как устроено
 
@@ -103,7 +103,14 @@ systemctl reload ssh
 
 ```bash
 apt update && apt upgrade -y
-apt install -y curl nano dnsutils jq ufw
+apt install -y curl nano dnsutils jq ufw git
+```
+
+Включить BBR — алгоритм управления скоростью TCP. С ним соединения через VPN намного быстрее на дальних каналах с потерями, например на мобильном интернете; по умолчанию в Ubuntu стоит `cubic`:
+
+```bash
+printf 'net.core.default_qdisc=fq\nnet.ipv4.tcp_congestion_control=bbr\n' > /etc/sysctl.d/99-bbr.conf
+sysctl --system
 ```
 
 ### 3. Установить Docker
@@ -138,9 +145,10 @@ printf 'include:\n' > /opt/lorely/docker-compose.yml
 ```bash
 docker compose version
 ufw status
+sysctl net.ipv4.tcp_congestion_control
 ```
 
-Первая команда выводит версию Docker Compose, вторая — `Status: active` и разрешение для `22/tcp`.
+Первая команда выводит версию Docker Compose, вторая — `Status: active` и разрешение для `22/tcp`, третья — `bbr`.
 
 Проверить, что Docker скачивает образы и запускает контейнеры:
 
