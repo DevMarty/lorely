@@ -48,6 +48,18 @@ grep -qx '  - sub-hub/compose.yml' docker-compose.yml || echo '  - sub-hub/compo
 docker compose up -d --build
 ```
 
+### 5. Открыть доступ к 3x-ui на этом же VPS
+
+Если на этом VPS работает и [3x-ui](./3x-ui), sub-hub забирает его подписку по внешнему адресу сервера. Такой запрос из контейнера приходит на сам сервер и проходит через `ufw`, поэтому порт подписок нужно разрешить из сетей Docker:
+
+```bash
+ufw allow from 172.16.0.0/12 to any port <SUB_PORT> proto tcp
+```
+
+где `<SUB_PORT>` — порт подписок 3x-ui из его `.env`.
+
+Без этого правила источник 3x-ui этого VPS не отвечает, и каждая подписка отдаётся с задержкой 30 секунд, а в журнале sub-hub — `ConnectTimeoutError`.
+
 ## Проверка
 
 ```bash
