@@ -1,0 +1,26 @@
+services:
+  family-hub:
+    image: family-hub:local
+    build: https://github.com/DevMarty/docker-amneziawg.git#a0f6d2352ebf4a2332588237150f24b1c5ebe0f0
+    container_name: family-hub
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    env_file: .env
+    environment:
+      PUID: ${PUID:-0}
+      PGID: ${PGID:-0}
+      TZ: ${TZ:-Europe/Moscow}
+      INTERNAL_SUBNET: ${INTERNAL_SUBNET:-10.200.0.0}
+      PERSISTENTKEEPALIVE_PEERS: ${PERSISTENTKEEPALIVE_PEERS:-all}
+      AWG_VERSION: ${AWG_VERSION:-3.1}
+      USE_COREDNS: ${USE_COREDNS:-true}
+    volumes:
+      - ./config:/config
+    ports:
+      - "${SERVERPORT}:51820/udp"
+    sysctls:
+      - net.ipv4.ip_forward=1
+      - net.ipv4.conf.all.src_valid_mark=1
